@@ -10,7 +10,7 @@ const DrivingScreen = () => {
       <Text>Map</Text>
       <Text>
         {
-          JSON.stringify(route.params.data)
+          JSON.stringify(route.params?.data)
         }
       </Text>
     </View>
