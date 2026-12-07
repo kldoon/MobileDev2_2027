@@ -42,6 +42,22 @@ const AboutScreen = () => {
     // ...
   };
 
+  const addDriver = async (data) => {
+    try {
+      const response = await fetch('https://jsonplaceholder.typicode.com/users',
+        { method: 'POST', body: JSON.stringify(data), headers: { Authorization: "(*&(*&^*&%^%&^_Secret_TOKEN_only_ALLOWED_USERS_CAN ADD" } }
+      );
+
+      // if (response.status === 201) {
+      if (response.ok) {
+        console.log('User Added Successfully');
+      } else {
+        console.log('Failed to add user');
+      }
+    } catch (error) {
+      console.log('Failed to add user');
+    }
+  }
 
   useEffect(() => {
     // getDrivers();
