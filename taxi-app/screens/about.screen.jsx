@@ -6,12 +6,12 @@ const AboutScreen = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const getDrivers = async () => {
+  // Async Await
+  const getDriversAsync = async () => {
     try {
-      const res = await fetch('https://jsonplaceholder.typicode.com/users', {
-        method: 'GET',
-      });
+      const res = await fetch('https://jsonplaceholder.typicode.com/users', { method: 'GET' });
       const data = await res.json();
+      console.log(data);
       setDrivers(data);
     } catch (err) {
       setError('Could not load drivers');
@@ -19,10 +19,33 @@ const AboutScreen = () => {
     } finally {
       setLoading(false);
     }
+  }
+
+  // .then .catch
+  const getDrivers = () => {
+    fetch('https://jsonplaceholder.typicode.com/users', { method: 'GET' })
+      .then((response) => {
+
+        response.json().then(data => {
+          setDrivers(data);
+          console.log(data)
+        });
+
+      }).catch(error => {
+        setError('Could not load drivers');
+        console.log(error);
+      }).finally(() => {
+        setLoading(false);
+      });
+
+    console.log("next line, this will run after line 25 (fetch) ");
+    // ...
   };
 
+
   useEffect(() => {
-    getDrivers();
+    // getDrivers();
+    getDriversAsync();
   }, []);
 
   const renderDriver = ({ item }) => (
