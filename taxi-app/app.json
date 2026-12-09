@@ -36,6 +36,14 @@
           "recordAudioAndroid": true,
           "barcodeScannerEnabled": true
         }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos.",
+          "savePhotosPermission": "Allow $(PRODUCT_NAME) to save photos to your gallery.",
+          "isAccessMediaLocationEnabled": true
+        }
       ]
     ]
   }

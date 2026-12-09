@@ -1,9 +1,12 @@
 import { useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { View, Text, Button, StyleSheet, Pressable } from 'react-native';
-import { CameraView, CameraType, useCameraPermissions } from 'expo-camera';
+import { View, Text, Button, StyleSheet, Pressable, Alert } from 'react-native';
+import { CameraView, useCameraPermissions } from 'expo-camera';
+import * as MediaLibrary from 'expo-media-library';
 import { ScrollView } from 'react-native';
 import { Image } from 'react-native';
+
+const ALBUM_NAME = 'Taxi-App';
 
 const RecordTripScreen = () => {
   const nav = useNavigation();
@@ -33,11 +36,31 @@ const RecordTripScreen = () => {
     setFacing(current => (current === 'back' ? 'front' : 'back'));
   }
 
+  const saveToAlbum = async (uri) => {
+    try {
+      const { granted } = await MediaLibrary.requestPermissionsAsync(false, ['photo']);
+      if (!granted) {
+        Alert.alert('Permission needed', 'Allow access to your gallery to save pictures.');
+        return;
+      }
+      const asset = await MediaLibrary.createAssetAsync(uri);
+      const album = await MediaLibrary.getAlbumAsync(ALBUM_NAME);
+      if (album) {
+        await MediaLibrary.addAssetsToAlbumAsync(asset, album, false);
+      } else {
+        await MediaLibrary.createAlbumAsync(ALBUM_NAME, asset, false);
+      }
+    } catch (error) {
+      console.log("Failed to save picture to album " + error);
+    }
+  }
+
   const takePicture = async () => {
     try {
       const result = await cameraRef.current.takePictureAsync({ quality: 0.9, shutterSound: false });
       setPhotos([...photos, result]);
       console.log(result);
+      await saveToAlbum(result.uri);
     } catch (error) {
       console.log("Failed to take picture " + error);
     }
