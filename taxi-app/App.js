@@ -8,7 +8,7 @@ import {
 } from '@react-navigation/drawer';
 
 import AboutScreen from './screens/about.screen.jsx';
-import MyAccountScreen from './screens/my-account.screen.jsx';
+import RecordTripScreen from './screens/record-trip.jsx';
 import HomeScreen from './screens/home.screen.jsx';
 
 const Drawer = createDrawerNavigator();
@@ -40,7 +40,7 @@ export default function App() {
           drawerContent={(props) => <CustomDrawerContent {...props} />}
         >
           <Drawer.Screen name="Home" component={HomeScreen} />
-          <Drawer.Screen name="MyAccount" component={MyAccountScreen} />
+          <Drawer.Screen name="Record Trip" component={RecordTripScreen} />
           <Drawer.Screen name="About" component={AboutScreen} />
         </Drawer.Navigator>
       </View>
